@@ -89,27 +89,73 @@
         
 //     }
 // }
+// import java.util.*;
+// public class Strings {
+// public static String subString(String str, int si,int ei){
+//     String substr ="";
+//     for(int i=0;i<ei;i++){
+//         substr +=str.charAt(i); 
+//     }
+//     return substr;
+// }
+// //////////Question 3
+//     public static void main(String[] args) {
+//         String str = "HelloWorld";
+//         String fruits[]={"apple","mango","banana"};
+//           String largest=fruits[0];
+//            for(int i=1;i<fruits.length;i++){
+//             if(largest.compareTo(fruits[i])<0){
+//                 largest=fruits[i];
+//             }
+//            }
+//            System.out.println(largest);
+//     //  Direct subString   //System.out.println(str.substring(0,5));
+//       // System.out.println(subString(str, 0, 5));
+//     }
+// }
+///////////////StringBuilder
 import java.util.*;
-public class Strings {
-public static String subString(String str, int si,int ei){
-    String substr ="";
-    for(int i=0;i<ei;i++){
-        substr +=str.charAt(i); 
+ public class Strings {
+    //////Question 4
+public static  String toUppercase(String str){
+    StringBuilder sb = new StringBuilder("");
+    char ch = Character.toUpperCase(str.charAt(0));
+    sb.append(ch);
+    for( int i=1; i<str.length();i++){
+        if(str.charAt(i)==' '&&i<str.length()-1){
+            sb.append(str.charAt(i));
+            i++;
+            sb.append(Character.toUpperCase(str.charAt(i)));
+        }
+        else{
+            sb.append(str.charAt(i));
+        }
+
     }
-    return substr;
+    return sb.toString();
 }
-//////////Question 3
+public static String compress(String str){
+    String newstr ="";
+    for(int i=0;i<str.length();i++){
+        Integer count =1;
+        while ((i<str.length()-1 &&  str.charAt(i)==str.charAt(i+1))) {
+            count++;
+            i++;
+        }
+        newstr+=str.charAt(i);
+        if(count>1){
+            newstr+=count.toString();
+        }
+    }
+    return newstr;
+}
     public static void main(String[] args) {
-        String str = "HelloWorld";
-        String fruits[]={"apple","mango","banana"};
-          String largest=fruits[0];
-           for(int i=1;i<fruits.length;i++){
-            if(largest.compareTo(fruits[i])<0){
-                largest=fruits[i];
-            }
-           }
-           System.out.println(largest);
-    //  Direct subString   //System.out.println(str.substring(0,5));
-      // System.out.println(subString(str, 0, 5));
+        // StringBuilder sb = new StringBuilder();
+        // for(char ch='a';ch<='z';ch++){
+        //     sb.append(ch);
+        // }
+        // System.out.println(sb);
+        String str = "aaabbcccdd";
+   System.out.println(compress(str));
     }
-}
+ }

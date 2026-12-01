@@ -362,11 +362,9 @@ public static boolean staircaseSearch (int matrix[][],int key) {
             return true;
         }
         else if (key < matrix[row][col]){
-            System.out.println(matrix[row][col]);
            col--; 
         }
         else{
-            System.out.println(matrix[row][col]);
             row++;
         }
     }
