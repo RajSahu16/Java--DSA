@@ -1,14 +1,34 @@
 import java.util.*;
 
-public class CountSubarray {
-    public static void Count() {
+public class PermutationArray {
+    public static void Permutation(int A[], int B[], int n) {
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (A[i] == B[j]) {
+                    count++;
+
+                }
+            }
+        }
+        if (count == n || count > n) {
+            System.out.println("yes");
+        } else {
+            System.out.println("no");
+        }
+    }
+
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
-        int count = n;
-        int a[] = new int[n];
+        int A[] = new int[n];
+        int B[] = new int[n];
         for (int i = 0; i < n; i++) {
-            a[i] = sc.nextInt();
+            A[i] = sc.nextInt();
         }
-        int len = 1;
-        for (int i = 1; i < n; i++) {
-            if (a[i] > a[i - 1]) {
+        for (int i = 0; i < n; i++) {
+            B[i] = sc.nextInt();
+        }
+        Permutation(A, B, n);
+    }
+}
